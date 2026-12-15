@@ -188,28 +188,52 @@ async function makeFaceGrid() {
   const image = sharp(inputPath);
   const metadata = await image.metadata();
   if (!metadata.width || !metadata.height) throw new Error(`Could not read portrait dimensions from ${inputPath}.`);
-  const cropSize = Math.min(metadata.width, metadata.height);
+  const cropSize = Math.min(metadata.width, metadata.height, Math.round(metadata.height * 0.63));
   const left = Math.floor((metadata.width - cropSize) / 2);
-  const top = Math.floor((metadata.height - cropSize) * 0.08);
+  const top = 0;
   const { data } = await sharp(inputPath)
     .extract({ left, top, width: cropSize, height: cropSize })
-    .resize(40, 40, { fit: 'fill' })
+    .normalize({ lower: 1, upper: 99 })
+    .linear(1.12, -8)
+    .sharpen({ sigma: 0.8, m1: 0.7, m2: 1.2 })
+    .resize(40, 40, { fit: 'fill', kernel: sharp.kernel.lanczos3 })
     .ensureAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
 
-  const cells = [];
+  const tones = Array(40 * 40).fill(null);
   for (let index = 0; index < 40 * 40; index += 1) {
     const offset = index * 4;
     const [red, green, blue, alpha] = data.subarray(offset, offset + 4);
     const isBackground = red > 100 && red > green * 1.65 && red > blue * 1.65 && green < 95;
-    if (alpha < 20 || isBackground) {
-      cells.push(null);
-      continue;
-    }
+    if (alpha < 20 || isBackground) continue;
     const luminance = (red * 0.2126 + green * 0.7152 + blue * 0.0722) / 255;
-    const shade = Math.min(6, Math.floor(luminance * 7));
-    cells.push(shade);
+    const normalized = Math.max(0, Math.min(1, (luminance - 0.025) / 0.95));
+    const contrasted = Math.max(0, Math.min(1, (normalized - 0.5) * 1.18 + 0.5));
+    tones[index] = 1 - contrasted;
+  }
+
+  const cells = Array(40 * 40).fill(null);
+  const addError = (col, row, error) => {
+    if (col < 0 || col >= 40 || row >= 40) return;
+    const index = row * 40 + col;
+    if (tones[index] !== null) tones[index] = Math.max(0, Math.min(1, tones[index] + error));
+  };
+  for (let row = 0; row < 40; row += 1) {
+    const direction = row % 2 === 0 ? 1 : -1;
+    for (let step = 0; step < 40; step += 1) {
+      const col = direction === 1 ? step : 39 - step;
+      const index = row * 40 + col;
+      if (tones[index] === null) continue;
+      const tone = tones[index];
+      const level = Math.round(tone * 6);
+      cells[index] = level;
+      const error = (tone - level / 6) * 0.82;
+      addError(col + direction, row, error * 7 / 16);
+      addError(col - direction, row + 1, error * 3 / 16);
+      addError(col, row + 1, error * 5 / 16);
+      addError(col + direction, row + 1, error / 16);
+    }
   }
   return cells;
 }
@@ -237,8 +261,8 @@ async function headerCard(theme, face) {
 
   const facePalette = colors.face;
   const faceCells = [];
-  const cellSize = 8.6;
-  const gap = 0.68;
+  const cellSize = 7.8;
+  const gap = 1.6;
   for (let row = 0; row < 40; row += 1) {
     for (let col = 0; col < 40; col += 1) {
       const shade = face[row * 40 + col];
@@ -246,7 +270,7 @@ async function headerCard(theme, face) {
       const index = row * 40 + col;
       const x = 40 + col * (cellSize + gap);
       const y = 20 + row * (cellSize + gap);
-      faceCells.push(`<rect class="pop" style="${animationDelay(index, 1600, 1.8)}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cellSize}" height="${cellSize}" rx="2.1" fill="${facePalette[shade]}"/>`);
+      faceCells.push(`<rect class="pop" style="${animationDelay(index, 1600, 1.8)}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cellSize}" height="${cellSize}" rx="2.2" fill="${facePalette[shade]}"/>`);
     }
   }
   pieces.push(...faceCells);
