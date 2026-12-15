@@ -1,0 +1,125 @@
+{
+  "username": "mutahirnadeem126-gif",
+  "name": "MUTAHIR",
+  "role": "Backend & AI Automation Developer | Building scalable systems & intelligent workflows",
+  "location": "Pakistan",
+  "photo": "profile/image.png",
+  "about": [
+    {
+      "message": "Building SecureVault in C++ and intelligent automation workflows",
+      "date": "today"
+    },
+    {
+      "message": "Mastering Python OOP, n8n, and Make.com integrations",
+      "date": "this week"
+    },
+    {
+      "message": "Shipped Student Management & mini OOP projects in Python",
+      "date": "last month"
+    },
+    {
+      "message": "Started BS Computer Science at IUB RYK",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    "Python",
+    "C++",
+    "n8n",
+    "Make.com",
+    "Node.js",
+    "JavaScript",
+    "Git",
+    "GitHub",
+    "Linux",
+    "SQL",
+    "REST APIs",
+    "Docker",
+    "VS Code",
+    "HTML",
+    "CSS",
+    "JSON"
+  ],
+  "projects": [
+    {
+      "name": "SecureVault",
+      "url": "https://github.com/mutahirnadeem126-gif/SecureVault",
+      "description": "A secure vault application built with C++.",
+      "language": "C++",
+      "tags": ["Security", "C++", "Systems"]
+    },
+    {
+      "name": "mini-oops-project",
+      "url": "https://github.com/mutahirnadeem126-gif/mini-oops-project",
+      "description": "Practical object-oriented programming implementations in Python.",
+      "language": "Python",
+      "tags": ["Python", "OOP", "Clean Code"]
+    },
+    {
+      "name": "The-perfect-Guess",
+      "url": "https://github.com/mutahirnadeem126-gif/The-perfect-Guess",
+      "description": "A number guessing game to build strong programming logic in Python.",
+      "language": "Python",
+      "tags": ["Python", "Logic", "Game"]
+    },
+    {
+      "name": "Student-managemenr-with-OOps",
+      "url": "https://github.com/mutahirnadeem126-gif/Student-managemenr-with-OOps",
+      "description": "A complete student management system powered by OOP principles.",
+      "language": "Python",
+      "tags": ["Python", "OOP", "Management"]
+    }
+  ],
+  "links": [
+    {
+      "name": "GitHub",
+      "url": "https://github.com/mutahirnadeem126-gif"
+    },
+    {
+      "name": "LinkedIn",
+      "url": "https://linkedin.com/in/mutahirnadeem"
+    },
+    {
+      "name": "Instagram",
+      "url": "https://instagram.com/mutahirnadeem"
+    },
+    {
+      "name": "Email",
+      "url": "mailto:mutahirnadeem126@gmail.com"
+    }
+  ],
+  "sampleData": {
+    "stats": {
+      "commits": 128,
+      "pullRequests": 3,
+      "issues": 4,
+      "stars": 7,
+      "repositories": 8
+    },
+    "languages": [
+      { "name": "Python", "percentage": 42 },
+      { "name": "C++", "percentage": 26 },
+      { "name": "JavaScript", "percentage": 18 },
+      { "name": "HTML", "percentage": 8 },
+      { "name": "CSS", "percentage": 6 }
+    ]
+  },
+  "colors": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondary": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
+      "face": ["#F7C6BF", "#F08A80", "#E96F6D", "#E14B4E", "#C9232B", "#A9151E", "#791016"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondary": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
+      "face": ["#FF5A5E", "#F34A51", "#E7353D", "#D7222C", "#BB1822", "#94131B", "#6F1118"]
+    }
+  }
+}
