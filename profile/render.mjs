@@ -213,7 +213,7 @@ async function makeFaceGrid() {
     tones[index] = 1 - contrasted;
   }
 
-  const cells = Array(40 * 40).fill(null);
+  const cells = Array(40 * 40).fill(-1);
   const addError = (col, row, error) => {
     if (col < 0 || col >= 40 || row >= 40) return;
     const index = row * 40 + col;
@@ -266,13 +266,14 @@ async function headerCard(theme, face) {
   for (let row = 0; row < 40; row += 1) {
     for (let col = 0; col < 40; col += 1) {
       const shade = face[row * 40 + col];
-      if (shade === null) continue;
       const index = row * 40 + col;
       const x = 40 + col * (cellSize + gap);
       const y = 20 + row * (cellSize + gap);
-      faceCells.push(`<rect class="pop" style="${animationDelay(index, 1600, 1.8)}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cellSize}" height="${cellSize}" rx="2.2" fill="${facePalette[shade]}"/>`);
+      const color = shade === -1 ? colors.squares[0] : facePalette[shade];
+      faceCells.push(`<rect class="pop" style="${animationDelay(index, 1600, 1.8)}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cellSize}" height="${cellSize}" rx="2.2" fill="${color}"/>`);
     }
   }
+  if (faceCells.length !== 40 * 40) throw new Error('Portrait grid must contain exactly 1,600 visible cells.');
   pieces.push(...faceCells);
 
   const name = config.name.toUpperCase();
